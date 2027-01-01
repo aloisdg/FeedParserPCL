@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Xml.Linq;
 
 namespace FeedParserPCL {
@@ -15,7 +16,8 @@ namespace FeedParserPCL {
         protected AItem(XElement element, string content, string publishDate) {
             Content = element.FindValue (content);
             Title = element.FindValue (title);
-            PublishDate = ParseDate (element.FindValue (publishDate));
+            var date = element.Elements ().FirstOrDefault (item => item.IsContainerName (publishDate));
+            PublishDate = ParseDate (date?.Value);
         }
 
         /// <summary>
